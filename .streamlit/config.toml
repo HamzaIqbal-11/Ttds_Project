@@ -1,0 +1,13 @@
+# The chart palette is validated against a light chart surface (#fcfcfb), so the
+# app chrome is pinned to light rather than following the viewer's OS setting.
+# A dark surface would need its own validated steps, not an automatic flip.
+[theme]
+base = "light"
+primaryColor = "#2a78d6"
+backgroundColor = "#f9f9f7"
+secondaryBackgroundColor = "#fcfcfb"
+textColor = "#0b0b0b"
+font = "sans serif"
+
+[browser]
+gatherUsageStats = false

@@ -1,0 +1,18 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.virtual_documents/
+.venv/
+venv/
+env/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Generated artefacts. Committed deliberately is only the *input* (data/raw,
+# data/source); everything in outputs/ is rebuilt by the two prepare/train
+# commands, so a stale copy in version control could silently contradict the
+# code that is checked in.
+outputs/

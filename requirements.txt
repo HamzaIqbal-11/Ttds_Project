@@ -1,0 +1,23 @@
+# Pinned to the versions this project was built and tested against.
+# Tested on Python 3.14.0 (Windows 11). Python 3.11+ is required; every pin
+# below publishes wheels for 3.11-3.14, so no compiler is needed.
+#
+#   python -m pip install -r requirements.txt
+
+# data preparation
+pandas==3.0.6
+numpy==2.5.3
+duckdb==2.0.1          # SQL engine for the validated joins in src/prepare.py
+pyarrow==26.0.1        # Parquet writer/reader for outputs/features.parquet
+
+# modelling
+scikit-learn==1.9.1
+joblib==1.6.0          # serialises the fitted pipeline bundle
+scipy==1.18.1          # scikit-learn runtime dependency, pinned for reproducibility
+
+# dashboard
+streamlit==1.68.0
+plotly==7.2.0
+
+# verification
+pytest==9.2.0
