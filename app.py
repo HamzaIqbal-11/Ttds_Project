@@ -91,6 +91,39 @@ def money(x):
     return f"${x:,.0f}"
 
 
+def shade_column(styler, column, vmin=0.0, vmax=1.0):
+    """Shade one numeric column light→dark on SEQ_BLUE, in-house.
+
+    `Styler.background_gradient` would do this in one line, but it imports
+    matplotlib — a dependency this app needs for nothing else, and which is
+    absent on a clean install of requirements.txt. Interpolating the project's
+    own ramp keeps the table on-palette and the deployment lean."""
+    steps = [tuple(int(c[i:i + 2], 16) for i in (1, 3, 5)) for c in SEQ_BLUE]
+
+    def ink_on(r, g, b):
+        """Flip the text colour on measured luminance, not on the value. The
+        crossover at 0.18 is where black and white ink both clear 4.5:1, so no
+        cell is ever shaded into unreadability."""
+        def lin(c):
+            c /= 255
+            return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+        lum = 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b)
+        return INK["primary"] if lum > 0.18 else "#ffffff"
+
+    def css(v):
+        if pd.isna(v):
+            return ""
+        t = min(max((float(v) - vmin) / (vmax - vmin), 0.0), 1.0)
+        pos = t * (len(steps) - 1)
+        lo = int(pos)
+        hi = min(lo + 1, len(steps) - 1)
+        f = pos - lo
+        r, g, b = (round(steps[lo][i] * (1 - f) + steps[hi][i] * f) for i in range(3))
+        return f"background-color: rgb({r},{g},{b}); color: {ink_on(r, g, b)}"
+
+    return styler.apply(lambda s: [css(v) for v in s], subset=[column])
+
+
 # -------------------------------------------------------------------- loading
 MISSING_ARTEFACTS = """
 ### Artefacts not built yet
@@ -456,11 +489,11 @@ def view_model_lab():
             })
     comparison = pd.DataFrame(rows)
     st.dataframe(
-        comparison.style.format({
+        shade_column(comparison.style.format({
             "PR-AUC": "{:.4f}", "ROC-AUC": "{:.4f}", "Precision": "{:.4f}",
             "Recall": "{:.4f}", "F1": "{:.4f}", "Accuracy": "{:.4f}",
             "Brier": "{:.4f}", "Threshold": "{:.4f}", "n": "{:,}", "Positives": "{:,}",
-        }).background_gradient(subset=["PR-AUC"], cmap="Blues", vmin=0, vmax=1),
+        }), "PR-AUC"),
         width="stretch", hide_index=True)
 
     base_rate = comparison.query("Split == 'test'")["Positives"].iloc[0] / \
@@ -825,9 +858,8 @@ def view_what_if():
                         f"{scored['LossProbability'].mean():.1%}")
 
             st.dataframe(
-                scored.style.format({"LossProbability": "{:.1%}"})
-                      .background_gradient(subset=["LossProbability"],
-                                           cmap="Blues", vmin=0, vmax=1),
+                shade_column(scored.style.format({"LossProbability": "{:.1%}"}),
+                             "LossProbability"),
                 width="stretch", hide_index=True)
             st.download_button(
                 "Download scored rows",
