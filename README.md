@@ -87,7 +87,7 @@ cs808-project/
 │   ├── conftest.py              fixtures over the built artefacts
 │   ├── test_pipeline.py         26 checks: schema, contract, split, leakage, smoke
 │   └── test_scoring.py          15 checks: the dashboard's input path
-├── outputs/                     generated — gitignored, rebuilt by the two commands
+├── outputs/                     generated, and committed (see § Deployment)
 │   ├── features.parquet         9,994 × 40
 │   ├── prepare_log.json         row reconciliation + all 33 contract checks
 │   ├── model_bundle.joblib      fitted pipeline + threshold + metadata
@@ -228,6 +228,48 @@ Charts follow a few rules deliberately, and the captions say why on screen:
 - **Every chart has a table view**, so no value is reachable only by hover.
 - The categorical palette is a validated colour-blind-safe set checked against
   the light chart surface the app pins via `.streamlit/config.toml`.
+
+---
+
+## Deployment
+
+**Local is the supported path** and the one the course requires — the three
+quickstart commands, on a clean environment, with no edits. A hosted copy is
+optional and does not replace it.
+
+### Hosted copy (optional)
+
+The app is deployable on **Streamlit Community Cloud** as-is: point it at this
+repository and `app.py`, and it reads `requirements.txt` itself. Nothing in the
+code needs changing — all paths are derived from each source file's own
+location, and all input data is committed.
+
+Two things make that work, and they are the reason for choices that would
+otherwise look odd:
+
+1. **`outputs/` is committed.** A hosting platform runs `app.py` only; there is
+   no step that would execute `prepare.py` and `train.py` first. Without the
+   artefacts in the repository the hosted app would correctly report that they
+   are missing and refuse to show anything. Staleness is prevented by the
+   input-hash test rather than by leaving the files out — see `.gitignore`.
+2. **Dependencies are pinned exactly.** `model_bundle.joblib` is a pickle of a
+   fitted scikit-learn pipeline, so the serving environment must hold the same
+   scikit-learn it was fitted with (1.9.1). An unpinned install is the usual
+   cause of a bundle that loads locally and fails in the cloud.
+
+If the hosted build fails to resolve dependencies, the cause is almost always
+the Python version: these pins are current releases and need **3.11+**. Select
+3.12 or 3.13 in the platform's advanced settings.
+
+### Platforms that will not work
+
+**Vercel, Netlify, GitHub Pages, and AWS Lambda cannot host this app** — not as
+a configuration problem, but structurally. They serve static files or
+short-lived serverless functions. Streamlit is a long-running stateful server
+that holds an open WebSocket per viewer and keeps the fitted model resident in
+memory between interactions. There is nothing to configure: the execution model
+is different. Anywhere that runs a persistent Python process works — Streamlit
+Community Cloud, Hugging Face Spaces, Render, Railway, or a container.
 
 ---
 

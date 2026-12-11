@@ -11,8 +11,18 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Generated artefacts. Committed deliberately is only the *input* (data/raw,
-# data/source); everything in outputs/ is rebuilt by the two prepare/train
-# commands, so a stale copy in version control could silently contradict the
-# code that is checked in.
-outputs/
+# outputs/ IS committed, deliberately — see README § Deployment.
+#
+# The usual reason to ignore generated files is that a stale copy can silently
+# contradict the code checked in beside it. That risk is closed here by test,
+# not by omission: every artefact carries the SHA-256 of the six raw tables it
+# was built from, and `test_artefacts_were_built_from_the_same_raw_bytes`
+# fails if the bundle, the logs and the feature table disagree. So a stale
+# artefact cannot pass unnoticed, and committing it buys two things — the
+# hosted app has something to read on a cold start, and a peer auditor can
+# open the dashboard before running anything.
+#
+# Running prepare.py and train.py overwrites them, which is what the
+# quickstart does.
+#
+# outputs/

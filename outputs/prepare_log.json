@@ -1,0 +1,258 @@
+{
+  "raw_data_sha256": "527d0efd4edfe7e1c47b2e2573b016f858ab49bcc611b560d1729535ab88e35b",
+  "train_end": "2015-12-31",
+  "val_end": "2016-12-31",
+  "grain": "one Superstore order line (SalesLineID)",
+  "row_reconciliation": {
+    "raw_fact_rows": 9994,
+    "post_join_rows": 9994,
+    "post_cleaning_rows": 9994,
+    "rows_dropped": 0,
+    "note": "no row is dropped; failed contract checks raise instead of silently filtering, so a vanished row can never pass unnoticed"
+  },
+  "raw_table_rows": {
+    "Fact_Sales": 9994,
+    "Dim_Customer": 793,
+    "Dim_Product": 1894,
+    "Dim_Geography": 632,
+    "Dim_ShipMode": 4,
+    "Dim_Date": 1461
+  },
+  "distinct_orders": 5009,
+  "target": {
+    "column": "IsLoss",
+    "positive_rate": 0.1872
+  },
+  "splits": {
+    "train": {
+      "rows": 4095,
+      "min": "2014-01-03",
+      "max": "2015-12-31",
+      "loss_rate": 0.189
+    },
+    "val": {
+      "rows": 2587,
+      "min": "2016-01-02",
+      "max": "2016-12-31",
+      "loss_rate": 0.1844
+    },
+    "test": {
+      "rows": 3312,
+      "min": "2017-01-01",
+      "max": "2017-12-30",
+      "loss_rate": 0.1872
+    }
+  },
+  "missing_values_by_column": {},
+  "columns": [
+    "SalesLineID",
+    "OrderID",
+    "OrderDate",
+    "ShipDate",
+    "CustomerKey",
+    "ProductKey",
+    "GeoKey",
+    "ShipModeKey",
+    "Sales",
+    "Quantity",
+    "Discount",
+    "Profit",
+    "GrossSales",
+    "DiscountAmount",
+    "ShippingDays",
+    "CustomerID",
+    "CustomerName",
+    "Segment",
+    "ProductID",
+    "Category",
+    "SubCategory",
+    "ProductName",
+    "Country",
+    "Region",
+    "State",
+    "City",
+    "PostalCode",
+    "ShipMode",
+    "OrderYear",
+    "OrderQuarter",
+    "OrderMonthName",
+    "OrderMonthNo",
+    "MonthStart",
+    "IsWeekendFlag",
+    "UnitPrice",
+    "DiscountBand",
+    "IsWeekendOrder",
+    "IsLoss",
+    "ProfitMargin",
+    "Split"
+  ],
+  "checks": [
+    {
+      "check": "pk_unique[Fact_Sales.SalesLineID]",
+      "passed": true,
+      "detail": "9994 rows, 9994 distinct, 0 null"
+    },
+    {
+      "check": "pk_unique[Dim_Customer.CustomerKey]",
+      "passed": true,
+      "detail": "793 rows, 793 distinct, 0 null"
+    },
+    {
+      "check": "pk_unique[Dim_Product.ProductKey]",
+      "passed": true,
+      "detail": "1894 rows, 1894 distinct, 0 null"
+    },
+    {
+      "check": "pk_unique[Dim_Geography.GeoKey]",
+      "passed": true,
+      "detail": "632 rows, 632 distinct, 0 null"
+    },
+    {
+      "check": "pk_unique[Dim_ShipMode.ShipModeKey]",
+      "passed": true,
+      "detail": "4 rows, 4 distinct, 0 null"
+    },
+    {
+      "check": "pk_unique[Dim_Date.Date]",
+      "passed": true,
+      "detail": "1461 rows, 1461 distinct, 0 null"
+    },
+    {
+      "check": "fk_resolves[Fact_Sales.CustomerKey -> Dim_Customer.CustomerKey]",
+      "passed": true,
+      "detail": "0 orphan fact rows, 0 unreferenced Dim_Customer rows"
+    },
+    {
+      "check": "fk_resolves[Fact_Sales.ProductKey -> Dim_Product.ProductKey]",
+      "passed": true,
+      "detail": "0 orphan fact rows, 0 unreferenced Dim_Product rows"
+    },
+    {
+      "check": "fk_resolves[Fact_Sales.GeoKey -> Dim_Geography.GeoKey]",
+      "passed": true,
+      "detail": "0 orphan fact rows, 0 unreferenced Dim_Geography rows"
+    },
+    {
+      "check": "fk_resolves[Fact_Sales.ShipModeKey -> Dim_ShipMode.ShipModeKey]",
+      "passed": true,
+      "detail": "0 orphan fact rows, 0 unreferenced Dim_ShipMode rows"
+    },
+    {
+      "check": "fk_resolves[Fact_Sales.OrderDate -> Dim_Date.Date]",
+      "passed": true,
+      "detail": "0 orphan fact rows, 224 unreferenced Dim_Date rows"
+    },
+    {
+      "check": "join_no_fanout",
+      "passed": true,
+      "detail": "9994 fact rows -> 9994 joined rows"
+    },
+    {
+      "check": "join_resolved[Segment]",
+      "passed": true,
+      "detail": "0 unresolved rows"
+    },
+    {
+      "check": "join_resolved[Category]",
+      "passed": true,
+      "detail": "0 unresolved rows"
+    },
+    {
+      "check": "join_resolved[Region]",
+      "passed": true,
+      "detail": "0 unresolved rows"
+    },
+    {
+      "check": "join_resolved[ShipMode]",
+      "passed": true,
+      "detail": "0 unresolved rows"
+    },
+    {
+      "check": "join_resolved[OrderMonthName]",
+      "passed": true,
+      "detail": "0 unresolved rows"
+    },
+    {
+      "check": "bounds[Sales]",
+      "passed": true,
+      "detail": "range [0.444, 2.264e+04] vs [0.0, None] | 0 below, 0 above"
+    },
+    {
+      "check": "bounds[Quantity]",
+      "passed": true,
+      "detail": "range [1, 14] vs [1, 100] | 0 below, 0 above"
+    },
+    {
+      "check": "bounds[Discount]",
+      "passed": true,
+      "detail": "range [0, 0.8] vs [0.0, 1.0] | 0 below, 0 above"
+    },
+    {
+      "check": "bounds[GrossSales]",
+      "passed": true,
+      "detail": "range [0.99, 4.528e+04] vs [0.0, None] | 0 below, 0 above"
+    },
+    {
+      "check": "bounds[DiscountAmount]",
+      "passed": true,
+      "detail": "range [0, 2.264e+04] vs [0.0, None] | 0 below, 0 above"
+    },
+    {
+      "check": "bounds[UnitPrice]",
+      "passed": true,
+      "detail": "range [0.99, 7546] vs [0.0, None] | 0 below, 0 above"
+    },
+    {
+      "check": "bounds[ShippingDays]",
+      "passed": true,
+      "detail": "range [0, 7] vs [0, 365] | 0 below, 0 above"
+    },
+    {
+      "check": "no_sentinel_zero[Sales]",
+      "passed": true,
+      "detail": "0 zero values"
+    },
+    {
+      "check": "no_sentinel_zero[GrossSales]",
+      "passed": true,
+      "detail": "0 zero values"
+    },
+    {
+      "check": "no_sentinel_zero[UnitPrice]",
+      "passed": true,
+      "detail": "0 zero values"
+    },
+    {
+      "check": "no_sentinel_zero[Quantity]",
+      "passed": true,
+      "detail": "0 zero values"
+    },
+    {
+      "check": "split_chronological",
+      "passed": true,
+      "detail": "train<= 2015-12-31 | val 2016-01-02..2016-12-31 | test 2017-01-01..2017-12-30"
+    },
+    {
+      "check": "split_all_non_empty",
+      "passed": true,
+      "detail": "train=4095, val=2587, test=3312"
+    },
+    {
+      "check": "target_binary",
+      "passed": true,
+      "detail": "values [np.int32(0), np.int32(1)], loss rate 18.721%"
+    },
+    {
+      "check": "target_not_degenerate",
+      "passed": true,
+      "detail": "1871 of 9994 lines are loss-making"
+    },
+    {
+      "check": "required_columns",
+      "passed": true,
+      "detail": "all 22 present"
+    }
+  ],
+  "checks_passed": 33,
+  "checks_total": 33
+}
