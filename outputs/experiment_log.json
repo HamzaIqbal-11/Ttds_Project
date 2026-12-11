@@ -1,0 +1,660 @@
+{
+  "generated_at": "2026-12-10T18:08:32+00:00",
+  "seed": 42,
+  "raw_data_sha256": "527d0efd4edfe7e1c47b2e2573b016f858ab49bcc611b560d1729535ab88e35b",
+  "feature_table_rows": 9994,
+  "split": {
+    "strategy": "chronological, cut by OrderDate",
+    "train_end": "2015-12-31",
+    "val_end": "2016-12-31",
+    "train_rows": 4095,
+    "val_rows": 2587,
+    "test_rows": 3312,
+    "train_max_date": "2015-12-31",
+    "val_min_date": "2016-01-02",
+    "test_min_date": "2017-01-01"
+  },
+  "features": {
+    "numeric": [
+      "Sales",
+      "Quantity",
+      "Discount",
+      "GrossSales",
+      "DiscountAmount",
+      "UnitPrice"
+    ],
+    "categorical": [
+      "Category",
+      "SubCategory",
+      "Segment",
+      "Region",
+      "State",
+      "ShipMode",
+      "DiscountBand",
+      "OrderMonthName",
+      "OrderQuarter",
+      "IsWeekendOrder"
+    ]
+  },
+  "excluded_leaky": {
+    "Profit": "the target is derived from it (IsLoss = Profit < 0) \u2014 direct label leakage",
+    "ProfitMargin": "a monotone function of Profit \u2014 same leakage, one step removed",
+    "ShipDate": "not known when the order is placed; only exists after fulfilment",
+    "ShippingDays": "derived from ShipDate \u2014 future information at the decision point",
+    "OrderYear": "the split variable; test years never appear in train, so the model would be asked to extrapolate on a feature it cannot have learnt"
+  },
+  "selection_metric": "validation average precision (PR-AUC)",
+  "selected_model": "hist_gradient_boosting",
+  "lift_over_best_baseline_pr_auc": 0.2043,
+  "best_baseline": "discount_rule_baseline",
+  "runs": [
+    {
+      "model": "prior_rate_baseline",
+      "kind": "naive baseline",
+      "params": {
+        "constant": null,
+        "strategy": "prior"
+      },
+      "tuned_threshold": 0.5,
+      "validation": {
+        "threshold": 0.5,
+        "accuracy": 0.8156,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "pr_auc": 0.1844,
+        "roc_auc": 0.5,
+        "brier": 0.1504,
+        "confusion": {
+          "tn": 2110,
+          "fp": 0,
+          "fn": 477,
+          "tp": 0
+        },
+        "n": 2587,
+        "positives": 477
+      },
+      "test": {
+        "threshold": 0.5,
+        "accuracy": 0.8128,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "pr_auc": 0.1872,
+        "roc_auc": 0.5,
+        "brier": 0.1522,
+        "confusion": {
+          "tn": 2692,
+          "fp": 0,
+          "fn": 620,
+          "tp": 0
+        },
+        "n": 3312,
+        "positives": 620
+      }
+    },
+    {
+      "model": "discount_rule_baseline",
+      "kind": "rule baseline",
+      "params": {
+        "column": "Discount",
+        "grid": [
+          0.0,
+          0.05,
+          0.1,
+          0.15,
+          0.2,
+          0.25,
+          0.3,
+          0.4,
+          0.5
+        ],
+        "fitted_threshold_": 0.2
+      },
+      "tuned_threshold": 1.0,
+      "validation": {
+        "threshold": 1.0,
+        "accuracy": 0.9451,
+        "precision": 0.9614,
+        "recall": 0.7317,
+        "f1": 0.831,
+        "pr_auc": 0.7529,
+        "roc_auc": 0.8625,
+        "brier": 0.0549,
+        "confusion": {
+          "tn": 2096,
+          "fp": 14,
+          "fn": 128,
+          "tp": 349
+        },
+        "n": 2587,
+        "positives": 477
+      },
+      "test": {
+        "threshold": 1.0,
+        "accuracy": 0.9435,
+        "precision": 0.9758,
+        "recall": 0.7161,
+        "f1": 0.826,
+        "pr_auc": 0.752,
+        "roc_auc": 0.856,
+        "brier": 0.0565,
+        "confusion": {
+          "tn": 2681,
+          "fp": 11,
+          "fn": 176,
+          "tp": 444
+        },
+        "n": 3312,
+        "positives": 620
+      }
+    },
+    {
+      "model": "logistic_regression",
+      "kind": "linear model",
+      "params": {
+        "C": 1.0,
+        "class_weight": "balanced",
+        "dual": false,
+        "fit_intercept": true,
+        "intercept_scaling": 1,
+        "l1_ratio": 0.0,
+        "max_iter": 2000,
+        "n_jobs": null,
+        "penalty": "deprecated",
+        "solver": "lbfgs",
+        "tol": 0.0001,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "tuned_threshold": 0.8087,
+      "validation": {
+        "threshold": 0.8087,
+        "accuracy": 0.9447,
+        "precision": 0.9034,
+        "recall": 0.7841,
+        "f1": 0.8395,
+        "pr_auc": 0.9397,
+        "roc_auc": 0.9832,
+        "brier": 0.0513,
+        "confusion": {
+          "tn": 2070,
+          "fp": 40,
+          "fn": 103,
+          "tp": 374
+        },
+        "n": 2587,
+        "positives": 477
+      },
+      "test": {
+        "threshold": 0.8087,
+        "accuracy": 0.942,
+        "precision": 0.8934,
+        "recall": 0.7839,
+        "f1": 0.8351,
+        "pr_auc": 0.9459,
+        "roc_auc": 0.9848,
+        "brier": 0.0503,
+        "confusion": {
+          "tn": 2634,
+          "fp": 58,
+          "fn": 134,
+          "tp": 486
+        },
+        "n": 3312,
+        "positives": 620
+      }
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "kind": "stronger model",
+      "params": {
+        "categorical_features": "from_dtype",
+        "class_weight": "balanced",
+        "early_stopping": false,
+        "interaction_cst": null,
+        "l2_regularization": 1.0,
+        "learning_rate": 0.06,
+        "loss": "log_loss",
+        "max_bins": 255,
+        "max_depth": null,
+        "max_features": 1.0,
+        "max_iter": 300,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 20,
+        "monotonic_cst": null,
+        "n_iter_no_change": 10,
+        "scoring": "loss",
+        "tol": 1e-07,
+        "validation_fraction": 0.1,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "tuned_threshold": 0.59,
+      "validation": {
+        "threshold": 0.59,
+        "accuracy": 0.9501,
+        "precision": 0.8734,
+        "recall": 0.8532,
+        "f1": 0.8632,
+        "pr_auc": 0.9511,
+        "roc_auc": 0.9864,
+        "brier": 0.0389,
+        "confusion": {
+          "tn": 2051,
+          "fp": 59,
+          "fn": 70,
+          "tp": 407
+        },
+        "n": 2587,
+        "positives": 477
+      },
+      "test": {
+        "threshold": 0.59,
+        "accuracy": 0.9505,
+        "precision": 0.875,
+        "recall": 0.8581,
+        "f1": 0.8664,
+        "pr_auc": 0.9563,
+        "roc_auc": 0.9877,
+        "brier": 0.0375,
+        "confusion": {
+          "tn": 2616,
+          "fp": 76,
+          "fn": 88,
+          "tp": 532
+        },
+        "n": 3312,
+        "positives": 620
+      }
+    }
+  ],
+  "subgroup_audit_test": [
+    {
+      "dimension": "Category",
+      "group": "Office Supplies",
+      "rows": 2002,
+      "actual_losses": 296,
+      "flagged": 295,
+      "recall": 0.9257,
+      "precision": 0.9288,
+      "missed_losses": 22,
+      "reliable": true
+    },
+    {
+      "dimension": "Category",
+      "group": "Furniture",
+      "rows": 686,
+      "actual_losses": 235,
+      "flagged": 231,
+      "recall": 0.8681,
+      "precision": 0.8831,
+      "missed_losses": 31,
+      "reliable": true
+    },
+    {
+      "dimension": "Category",
+      "group": "Technology",
+      "rows": 624,
+      "actual_losses": 89,
+      "flagged": 82,
+      "recall": 0.6067,
+      "precision": 0.6585,
+      "missed_losses": 35,
+      "reliable": true
+    },
+    {
+      "dimension": "DiscountBand",
+      "group": "0%",
+      "rows": 1590,
+      "actual_losses": 0,
+      "flagged": 0,
+      "recall": null,
+      "precision": null,
+      "missed_losses": 0,
+      "reliable": false
+    },
+    {
+      "dimension": "DiscountBand",
+      "group": "1-20%",
+      "rows": 1267,
+      "actual_losses": 176,
+      "flagged": 157,
+      "recall": 0.5114,
+      "precision": 0.5732,
+      "missed_losses": 86,
+      "reliable": true
+    },
+    {
+      "dimension": "DiscountBand",
+      "group": ">40%",
+      "rows": 307,
+      "actual_losses": 307,
+      "flagged": 307,
+      "recall": 1.0,
+      "precision": 1.0,
+      "missed_losses": 0,
+      "reliable": true
+    },
+    {
+      "dimension": "DiscountBand",
+      "group": "21-40%",
+      "rows": 148,
+      "actual_losses": 137,
+      "flagged": 144,
+      "recall": 0.9854,
+      "precision": 0.9375,
+      "missed_losses": 2,
+      "reliable": true
+    },
+    {
+      "dimension": "Region",
+      "group": "West",
+      "rows": 1095,
+      "actual_losses": 106,
+      "flagged": 103,
+      "recall": 0.6792,
+      "precision": 0.699,
+      "missed_losses": 34,
+      "reliable": true
+    },
+    {
+      "dimension": "Region",
+      "group": "East",
+      "rows": 921,
+      "actual_losses": 177,
+      "flagged": 185,
+      "recall": 0.9153,
+      "precision": 0.8757,
+      "missed_losses": 15,
+      "reliable": true
+    },
+    {
+      "dimension": "Region",
+      "group": "Central",
+      "rows": 778,
+      "actual_losses": 247,
+      "flagged": 239,
+      "recall": 0.915,
+      "precision": 0.9456,
+      "missed_losses": 21,
+      "reliable": true
+    },
+    {
+      "dimension": "Region",
+      "group": "South",
+      "rows": 518,
+      "actual_losses": 90,
+      "flagged": 81,
+      "recall": 0.8,
+      "precision": 0.8889,
+      "missed_losses": 18,
+      "reliable": true
+    },
+    {
+      "dimension": "Segment",
+      "group": "Consumer",
+      "rows": 1668,
+      "actual_losses": 320,
+      "flagged": 316,
+      "recall": 0.8594,
+      "precision": 0.8703,
+      "missed_losses": 45,
+      "reliable": true
+    },
+    {
+      "dimension": "Segment",
+      "group": "Corporate",
+      "rows": 980,
+      "actual_losses": 173,
+      "flagged": 172,
+      "recall": 0.8728,
+      "precision": 0.8779,
+      "missed_losses": 22,
+      "reliable": true
+    },
+    {
+      "dimension": "Segment",
+      "group": "Home Office",
+      "rows": 664,
+      "actual_losses": 127,
+      "flagged": 120,
+      "recall": 0.8346,
+      "precision": 0.8833,
+      "missed_losses": 21,
+      "reliable": true
+    },
+    {
+      "dimension": "ShipMode",
+      "group": "Standard Class",
+      "rows": 1897,
+      "actual_losses": 373,
+      "flagged": 369,
+      "recall": 0.8552,
+      "precision": 0.8645,
+      "missed_losses": 54,
+      "reliable": true
+    },
+    {
+      "dimension": "ShipMode",
+      "group": "Second Class",
+      "rows": 657,
+      "actual_losses": 92,
+      "flagged": 82,
+      "recall": 0.837,
+      "precision": 0.939,
+      "missed_losses": 15,
+      "reliable": true
+    },
+    {
+      "dimension": "ShipMode",
+      "group": "First Class",
+      "rows": 572,
+      "actual_losses": 118,
+      "flagged": 119,
+      "recall": 0.8814,
+      "precision": 0.8739,
+      "missed_losses": 14,
+      "reliable": true
+    },
+    {
+      "dimension": "ShipMode",
+      "group": "Same Day",
+      "rows": 186,
+      "actual_losses": 37,
+      "flagged": 38,
+      "recall": 0.8649,
+      "precision": 0.8421,
+      "missed_losses": 5,
+      "reliable": true
+    },
+    {
+      "dimension": "SubCategory",
+      "group": "Binders",
+      "rows": 500,
+      "actual_losses": 205,
+      "flagged": 205,
+      "recall": 1.0,
+      "precision": 1.0,
+      "missed_losses": 0,
+      "reliable": true
+    },
+    {
+      "dimension": "SubCategory",
+      "group": "Paper",
+      "rows": 459,
+      "actual_losses": 0,
+      "flagged": 0,
+      "recall": null,
+      "precision": null,
+      "missed_losses": 0,
+      "reliable": false
+    },
+    {
+      "dimension": "SubCategory",
+      "group": "Furnishings",
+      "rows": 316,
+      "actual_losses": 47,
+      "flagged": 49,
+      "recall": 0.8936,
+      "precision": 0.8571,
+      "missed_losses": 5,
+      "reliable": true
+    },
+    {
+      "dimension": "SubCategory",
+      "group": "Phones",
+      "rows": 294,
+      "actual_losses": 50,
+      "flagged": 46,
+      "recall": 0.7,
+      "precision": 0.7609,
+      "missed_losses": 15,
+      "reliable": true
+    },
+    {
+      "dimension": "SubCategory",
+      "group": "Storage",
+      "rows": 288,
+      "actual_losses": 53,
+      "flagged": 57,
+      "recall": 0.717,
+      "precision": 0.6667,
+      "missed_losses": 15,
+      "reliable": true
+    },
+    {
+      "dimension": "SubCategory",
+      "group": "Art",
+      "rows": 282,
+      "actual_losses": 0,
+      "flagged": 0,
+      "recall": null,
+      "precision": null,
+      "missed_losses": 0,
+      "reliable": false
+    },
+    {
+      "dimension": "SubCategory",
+      "group": "Accessories",
+      "rows": 275,
+      "actual_losses": 28,
+      "flagged": 22,
+      "recall": 0.2857,
+      "precision": 0.3636,
+      "missed_losses": 20,
+      "reliable": true
+    },
+    {
+      "dimension": "SubCategory",
+      "group": "Chairs",
+      "rows": 190,
+      "actual_losses": 82,
+      "flagged": 77,
+      "recall": 0.8171,
+      "precision": 0.8701,
+      "missed_losses": 15,
+      "reliable": true
+    },
+    {
+      "dimension": "SubCategory",
+      "group": "Appliances",
+      "rows": 165,
+      "actual_losses": 27,
+      "flagged": 27,
+      "recall": 1.0,
+      "precision": 1.0,
+      "missed_losses": 0,
+      "reliable": true
+    },
+    {
+      "dimension": "SubCategory",
+      "group": "Labels",
+      "rows": 114,
+      "actual_losses": 0,
+      "flagged": 0,
+      "recall": null,
+      "precision": null,
+      "missed_losses": 0,
+      "reliable": false
+    },
+    {
+      "dimension": "SubCategory",
+      "group": "Tables",
+      "rows": 104,
+      "actual_losses": 68,
+      "flagged": 67,
+      "recall": 0.9265,
+      "precision": 0.9403,
+      "missed_losses": 5,
+      "reliable": true
+    },
+    {
+      "dimension": "SubCategory",
+      "group": "Bookcases",
+      "rows": 76,
+      "actual_losses": 38,
+      "flagged": 38,
+      "recall": 0.8421,
+      "precision": 0.8421,
+      "missed_losses": 6,
+      "reliable": true
+    },
+    {
+      "dimension": "SubCategory",
+      "group": "Envelopes",
+      "rows": 71,
+      "actual_losses": 0,
+      "flagged": 0,
+      "recall": null,
+      "precision": null,
+      "missed_losses": 0,
+      "reliable": false
+    },
+    {
+      "dimension": "SubCategory",
+      "group": "Fasteners",
+      "rows": 64,
+      "actual_losses": 2,
+      "flagged": 1,
+      "recall": 0.0,
+      "precision": 0.0,
+      "missed_losses": 2,
+      "reliable": false
+    },
+    {
+      "dimension": "SubCategory",
+      "group": "Supplies",
+      "rows": 59,
+      "actual_losses": 9,
+      "flagged": 5,
+      "recall": 0.4444,
+      "precision": 0.8,
+      "missed_losses": 5,
+      "reliable": true
+    },
+    {
+      "dimension": "SubCategory",
+      "group": "Machines",
+      "rows": 33,
+      "actual_losses": 11,
+      "flagged": 14,
+      "recall": 1.0,
+      "precision": 0.7857,
+      "missed_losses": 0,
+      "reliable": true
+    },
+    {
+      "dimension": "SubCategory",
+      "group": "Copiers",
+      "rows": 22,
+      "actual_losses": 0,
+      "flagged": 0,
+      "recall": null,
+      "precision": null,
+      "missed_losses": 0,
+      "reliable": false
+    }
+  ],
+  "sklearn_version": "1.9.1"
+}
