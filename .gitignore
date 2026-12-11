@@ -26,3 +26,6 @@ Thumbs.db
 # quickstart does.
 #
 # outputs/
+
+# Local ZIP snapshots built with `git archive` for submission.
+*.zip
