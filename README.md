@@ -295,15 +295,20 @@ Community Cloud, Hugging Face Spaces, Render, Railway, or a container.
 
 ## Team member contributions
 
-<!-- REQUIRED: replace this table before submitting. Course policy ties
-     individual grades to it, and the viva asks each member to defend the work
-     credited to them. -->
+<!-- ===================================================================== -->
+<!--  FILL THIS IN BEFORE SUBMITTING — the only placeholder in the repo.   -->
+<!--  Replace every [square bracket] below with a real name and roll no.   -->
+<!--  A 2-person team: delete one row and move its files to the others.    -->
+<!--  Course policy ties individual grades to this table, and the viva      -->
+<!--  asks each member to defend the files credited to them — so credit     -->
+<!--  what each person can actually explain, not an even-looking split.     -->
+<!-- ===================================================================== -->
 
 | Member | Roll no. | Owned | Specifically |
 |---|---|---|---|
-| _TODO: name_ | _TODO_ | Data contract & preparation | `src/make_raw.py`, `src/prepare.py`, `DATA_CONTRACT.md`, the 33 contract checks |
-| _TODO: name_ | _TODO_ | Modelling & verification | `src/train.py`, `src/baselines.py`, `tests/` (41 checks), `SYSTEM_CARD.md` |
-| _TODO: name_ | _TODO_ | Dashboard & scoring path | `app.py` (4 views), `src/scoring.py`, chart conventions, `README.md` |
+| **[Name 1]** | **[Roll no.]** | Data contract & preparation | `src/make_raw.py`, `src/prepare.py`, `DATA_CONTRACT.md`, the 33 contract checks |
+| **[Name 2]** | **[Roll no.]** | Modelling & verification | `src/train.py`, `src/baselines.py`, `tests/` (41 checks), `SYSTEM_CARD.md` |
+| **[Name 3]** | **[Roll no.]** | Dashboard & scoring path | `app.py` (4 views), `src/scoring.py`, chart conventions, `README.md` |
 
 ---
 
