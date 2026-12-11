@@ -295,20 +295,16 @@ Community Cloud, Hugging Face Spaces, Render, Railway, or a container.
 
 ## Team member contributions
 
-<!-- ===================================================================== -->
-<!--  FILL THIS IN BEFORE SUBMITTING — the only placeholder in the repo.   -->
-<!--  Replace every [square bracket] below with a real name and roll no.   -->
-<!--  A 2-person team: delete one row and move its files to the others.    -->
-<!--  Course policy ties individual grades to this table, and the viva      -->
-<!--  asks each member to defend the files credited to them — so credit     -->
-<!--  what each person can actually explain, not an even-looking split.     -->
-<!-- ===================================================================== -->
+Two-member team. Each member is responsible for defending the files credited to
+them in the viva — see the AI assistance disclosure below.
 
 | Member | Roll no. | Owned | Specifically |
 |---|---|---|---|
-| **Hamza Iqbal** | **581380* | Data contract & preparation | `src/make_raw.py`, `src/prepare.py`, `DATA_CONTRACT.md`, the 33 contract checks |
-| **Abdul Wahab** | **624589** | Modelling & verification | `src/train.py`, `src/baselines.py`, `tests/` (41 checks), `SYSTEM_CARD.md` |
- 
+| **Hamza Iqbal** | **581380** | Data contract, preparation & data-facing views | `src/make_raw.py`, `src/prepare.py`, `DATA_CONTRACT.md`, the 33 contract checks; dashboard views 1–2 (data health, EDA) in `app.py` |
+| **Abdul Wahab** | **624589** | Modelling, verification & decision views | `src/train.py`, `src/baselines.py`, `src/scoring.py`, `tests/` (41 checks), `SYSTEM_CARD.md`; dashboard views 3–4 (decision lab, live scoring) in `app.py` |
+
+Shared: `src/config.py`, `README.md`, chart conventions, and the end-to-end
+reproduction checks.
 
 ---
 
