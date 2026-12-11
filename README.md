@@ -306,9 +306,9 @@ Community Cloud, Hugging Face Spaces, Render, Railway, or a container.
 
 | Member | Roll no. | Owned | Specifically |
 |---|---|---|---|
-| **[Name 1]** | **[Roll no.]** | Data contract & preparation | `src/make_raw.py`, `src/prepare.py`, `DATA_CONTRACT.md`, the 33 contract checks |
-| **[Name 2]** | **[Roll no.]** | Modelling & verification | `src/train.py`, `src/baselines.py`, `tests/` (41 checks), `SYSTEM_CARD.md` |
-| **[Name 3]** | **[Roll no.]** | Dashboard & scoring path | `app.py` (4 views), `src/scoring.py`, chart conventions, `README.md` |
+| **Hamza Iqbal** | **581380* | Data contract & preparation | `src/make_raw.py`, `src/prepare.py`, `DATA_CONTRACT.md`, the 33 contract checks |
+| **Abdul Wahab** | **624589** | Modelling & verification | `src/train.py`, `src/baselines.py`, `tests/` (41 checks), `SYSTEM_CARD.md` |
+ 
 
 ---
 
