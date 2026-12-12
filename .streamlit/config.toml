@@ -1,13 +1,65 @@
+# Design tokens for the dashboard chrome. These are the project's own values —
+# the colours below are the same palette the charts are drawn from, so chrome and
+# charts read as one system rather than two.
+#
 # The chart palette is validated against a light chart surface (#fcfcfb), so the
-# app chrome is pinned to light rather than following the viewer's OS setting.
-# A dark surface would need its own validated steps, not an automatic flip.
+# app is pinned to light rather than following the viewer's OS setting. A dark
+# surface would need its own validated steps, not an automatic flip.
+
 [theme]
 base = "light"
-primaryColor = "#2a78d6"
-backgroundColor = "#f9f9f7"
-secondaryBackgroundColor = "#fcfcfb"
-textColor = "#0b0b0b"
+
+# ---------------------------------------------------------------- surfaces
+# The page sits a step darker than the cards on it. Without that separation
+# every panel reads as one flat sheet and the layout loses its hierarchy.
+backgroundColor = "#f1f0ec"          # page
+secondaryBackgroundColor = "#fcfcfb" # cards, widgets, chart paper — same as INK.surface
+borderColor = "#e1e0d9"              # INK.grid — hairlines match the chart gridlines
+showWidgetBorder = true
+
+# ------------------------------------------------------------------- shape
+baseRadius = "0.625rem"
+buttonRadius = "0.5rem"
+
+# ------------------------------------------------------------------ colour
+primaryColor = "#2a78d6"             # SERIES[0]
+textColor = "#0b0b0b"                # INK.primary
+linkColor = "#1c5cab"                # SEQ_BLUE step 6 — darker than the accent for body text
+linkUnderline = true
+
+# Semantic colours drive st.success / st.warning / st.error and st.badge. Pinned
+# to the project's STATUS palette so an alert never introduces a stray hue.
+greenColor = "#0ca30c"
+yellowColor = "#fab219"
+redColor = "#d03b3b"
+blueColor = "#2a78d6"
+
+# -------------------------------------------------------------- typography
 font = "sans serif"
+headingFont = "sans serif"
+baseFontSize = 15
+# h1 is handled by the hero banner, so h2-h6 carry the real page rhythm:
+# view titles, then section labels.
+headingFontSizes = ["1.9rem", "1.45rem", "1.2rem", "0.95rem", "0.8rem", "0.8rem"]
+headingFontWeights = [680, 650, 620, 600, 650, 650]
+metricValueFontSize = "1.7rem"
+metricValueFontWeight = 650
+
+# -------------------------------------------------------------- data + code
+dataframeHeaderBackgroundColor = "#f1f0ea"
+dataframeHeaderTextColor = "#52514e"  # INK.secondary
+dataframeBorderColor = "#e1e0d9"
+codeBackgroundColor = "#f4f3ee"
+codeTextColor = "#1c5cab"
+codeFontSize = "0.82rem"
+
+# Streamlit's own chart defaults, aligned to the validated palette so a built-in
+# chart could never contradict the plotly figures.
+chartCategoricalColors = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100"]
+chartSequentialColors = ["#0d366b", "#184f95", "#256abf", "#3987e5", "#6da7ec", "#9ec5f4", "#cde2fb"]
+
+# ------------------------------------------------------------------ spacing
+paddingTop = "1rem"
 
 [browser]
 gatherUsageStats = false

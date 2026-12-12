@@ -52,6 +52,64 @@ FONT = 'system-ui, -apple-system, "Segoe UI", sans-serif'
 st.set_page_config(page_title="Superstore Margin Risk", page_icon="📉",
                    layout="wide", initial_sidebar_state="collapsed")
 
+# Chrome the theme in .streamlit/config.toml cannot express: the hero banner, the
+# tab bar, and the metric cards. Colours here are the same palette constants
+# above — nothing introduces a hue the charts do not already use.
+CHROME = """
+<style>
+section.main > div, [data-testid="stMainBlockContainer"] { max-width: 1480px; }
+
+/* hero banner — SEQ_BLUE's two darkest steps, the only large dark field in the app */
+.hero { background: linear-gradient(135deg, #0d366b 0%, #1c5cab 58%, #256abf 100%);
+        border-radius: 12px; padding: 1.3rem 1.55rem 1.45rem; margin-bottom: 1.15rem;
+        box-shadow: 0 1px 2px rgba(11,11,11,.07), 0 10px 26px -14px rgba(13,54,107,.5); }
+.hero .eyebrow { font-size: .71rem; letter-spacing: .15em; text-transform: uppercase;
+                 font-weight: 650; color: #9ec5f4; }
+.hero .headline { font-size: 1.72rem; font-weight: 680; line-height: 1.16;
+                  letter-spacing: -.012em; color: #fff; margin: .34rem 0 .42rem; }
+.hero .standfirst { font-size: .89rem; line-height: 1.52; color: #cde2fb;
+                    max-width: 82ch; margin: 0; }
+.hero .chips { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .9rem; }
+.hero .chips span { background: rgba(255,255,255,.13); border: 1px solid rgba(255,255,255,.24);
+                    color: #fff; font-size: .735rem; font-weight: 600; white-space: nowrap;
+                    padding: .22rem .62rem; border-radius: 999px; }
+
+/* section labels — the ##### headings inside each view */
+.stMarkdown h5 { text-transform: uppercase; letter-spacing: .085em; color: #52514e;
+                 margin: .25rem 0 .15rem; }
+
+/* tab bar — a file-folder row rather than four pieces of underlined text.
+   The tab is a div[data-testid="stTab"] in this version, not a baseweb button. */
+[data-testid="stTab"] { color: #52514e; border-radius: 9px 9px 0 0;
+    padding: .5rem .9rem; font-weight: 600; }
+[data-testid="stTab"]:hover { background: rgba(252,252,251,.75); color: #0b0b0b; }
+[data-testid="stTab"][aria-selected="true"] { background: #fcfcfb; color: #0d366b;
+    box-shadow: inset 0 2.5px 0 #2a78d6; }
+
+/* metric cards — one rule, so every KPI row in every view lifts off the page.
+   The height chain has to be unbroken down to the metric, or a row with deltas
+   on only some cards comes out ragged. */
+[data-testid="stColumn"] > div { height: 100%; }
+[data-testid="stElementContainer"]:has(> [data-testid="stMetric"]) { height: 100%; }
+[data-testid="stMetric"] { background: #fcfcfb; border: 1px solid #e1e0d9; height: 100%;
+    border-radius: 10px; padding: .72rem .85rem .78rem; }
+[data-testid="stMetricLabel"] p { font-size: .765rem; font-weight: 600; color: #52514e;
+    letter-spacing: .015em; }
+
+/* charts sit on the same card as the metrics — the plotly paper colour already
+   matches, so this only supplies the edge and the corner */
+[data-testid="stPlotlyChart"] { background: #fcfcfb; border: 1px solid #e1e0d9;
+    border-radius: 10px; overflow: hidden; }
+
+/* Prose stops at a readable measure; tables and charts still span the full width.
+   Fixed rem, not ch — ch is relative to each element's own font size, which
+   wrapped the smaller captions tighter than the body text beside them. */
+.stMarkdown p, .stMarkdown li, [data-testid="stCaptionContainer"] p { max-width: 52rem; }
+[data-testid="stCaptionContainer"] p { color: #52514e; font-size: .82rem; line-height: 1.5; }
+hr { margin: 1.35rem 0 1.15rem; }
+</style>
+"""
+
 
 def style(fig, height=330, legend=True, title=None):
     """Recessive chrome, hairline solid grid, one y-axis. Never two scales."""
@@ -893,15 +951,34 @@ def view_what_if():
 
 # ======================================================================== main
 def main():
-    st.title("Superstore margin risk")
-    st.caption(
-        "CS-808 semester project — which order lines will lose money, and what it "
-        "costs to review them. Pipeline: six normalised tables → DuckDB validated "
-        "joins → leakage-safe scikit-learn pipeline on a chronological holdout."
-    )
+    st.markdown(CHROME, unsafe_allow_html=True)
     require_artefacts()
 
     bundle = load_bundle()
+    prep = load_json(str(C.PREPARE_LOG))
+    rec = prep["row_reconciliation"]
+    split = bundle["split"]
+
+    # Every chip is read from an artefact, like every other figure in the app.
+    st.markdown(
+        f"""
+<div class="hero">
+  <div class="eyebrow">CS-808 semester project · Superstore margin risk</div>
+  <div class="headline">Which order lines are going to lose money?</div>
+  <p class="standfirst">Six normalised tables → DuckDB validated joins → a
+     leakage-safe scikit-learn pipeline on a chronological holdout. The model is
+     loaded from a saved artefact and never fitted here, so nothing on screen can
+     disagree with the test suite.</p>
+  <div class="chips">
+    <span>{rec['post_cleaning_rows']:,} order lines · {prep['distinct_orders']:,} orders</span>
+    <span>{prep['checks_passed']}/{prep['checks_total']} contract checks passed</span>
+    <span>chronological holdout · test = {split['test_min_date'][:4]}</span>
+    <span>trained to {split['train_max_date']} · {split['train_rows']:,} rows</span>
+  </div>
+</div>
+""",
+        unsafe_allow_html=True)
+
     test = bundle["metrics"]["test"]
     head = st.columns(4)
     head[0].metric("Model", bundle["model_name"].replace("_", " "))
