@@ -779,13 +779,14 @@ def view_what_if():
     threshold = bundle["threshold"]
 
     st.subheader("Live scoring / what-if")
+    # Lead with what it means, not with where it lives: the artefact path is
+    # provenance and belongs at the end of the sentence, not the start of it.
     st.caption(
-        f"Scored by `outputs/model_bundle.joblib` — the artefact `src/train.py` "
-        f"saved, loaded once and cached. Nothing is fitted here. "
-        f"Model `{bundle['model_name']}`, trained "
-        f"{bundle['trained_at'][:10]} on {bundle['split']['train_rows']:,} rows up "
-        f"to {bundle['split']['train_max_date']}, operating point "
-        f"{threshold:.2f}."
+        f"Nothing is fitted here — every score comes from the model the pipeline "
+        f"already trained. `{bundle['model_name']}`, fitted on "
+        f"{bundle['split']['train_rows']:,} order lines up to "
+        f"{bundle['split']['train_max_date']}, operating point {threshold:.2f}. "
+        f"Read from `outputs/model_bundle.joblib`, loaded once per server."
     )
 
     tab_form, tab_csv = st.tabs(["Single line", "CSV upload"])
